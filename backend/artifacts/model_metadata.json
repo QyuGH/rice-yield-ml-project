@@ -1,0 +1,142 @@
+{
+  "model": {
+    "name": "Multiple Linear Regression with squared and interaction terms for soil pH and temperature",
+    "target": "yield_tons_per_ha",
+    "target_unit": "tons per hectare",
+    "training_rows": 1600,
+    "test_rows": 400,
+    "dataset": "S2 Rice Yield, Western Visayas (synthetic, instructor-provided)"
+  },
+  "inputs": {
+    "province": {
+      "missing_in_training": false,
+      "type": "categorical",
+      "allowed_values": [
+        "Aklan",
+        "Antique",
+        "Capiz",
+        "Guimaras",
+        "Iloilo",
+        "Negros Occidental"
+      ]
+    },
+    "season": {
+      "missing_in_training": false,
+      "type": "categorical",
+      "allowed_values": [
+        "Dry",
+        "Wet"
+      ]
+    },
+    "farm_area_ha": {
+      "missing_in_training": false,
+      "type": "decimal",
+      "min": 0.2,
+      "max": 9.98
+    },
+    "rice_variety": {
+      "missing_in_training": false,
+      "type": "categorical",
+      "allowed_values": [
+        "Hybrid",
+        "Inbred",
+        "Traditional"
+      ]
+    },
+    "irrigation": {
+      "missing_in_training": false,
+      "type": "categorical",
+      "allowed_values": [
+        "Irrigated",
+        "Rainfed"
+      ]
+    },
+    "rainfall_mm": {
+      "missing_in_training": false,
+      "type": "decimal",
+      "min": 80.0,
+      "max": 2395.0
+    },
+    "avg_temp_c": {
+      "missing_in_training": false,
+      "type": "decimal",
+      "min": 25.3,
+      "max": 31.4
+    },
+    "fertilizer_kg_per_ha": {
+      "missing_in_training": true,
+      "type": "decimal",
+      "min": 0.0,
+      "max": 185.0
+    },
+    "soil_ph": {
+      "missing_in_training": true,
+      "type": "decimal",
+      "min": 4.5,
+      "max": 7.8
+    },
+    "pest_damage_index": {
+      "missing_in_training": false,
+      "type": "decimal",
+      "min": 0.0,
+      "max": 0.77
+    },
+    "typhoons_in_season": {
+      "missing_in_training": false,
+      "type": "integer",
+      "min": 0.0,
+      "max": 6.0
+    },
+    "farmer_experience_yrs": {
+      "missing_in_training": false,
+      "type": "integer",
+      "min": 1.0,
+      "max": 44.0
+    },
+    "mechanized": {
+      "missing_in_training": false,
+      "type": "binary",
+      "allowed_values": [
+        0,
+        1
+      ]
+    }
+  },
+  "cross_validation_metrics": {
+    "r2": 0.805,
+    "r2_std": 0.012,
+    "rmse": 0.467,
+    "mae": 0.375
+  },
+  "test_metrics": {
+    "r2": 0.7981902134416231,
+    "adjusted_r2": 0.7869785586328244,
+    "mae": 0.38201198672801867,
+    "rmse": 0.47933023086539606,
+    "mape_percent": 11.547640593206022,
+    "error_band_lower": -0.5948664667104132,
+    "error_band_upper": 0.5758880509904319
+  },
+  "feature_importance": {
+    "irrigation": 0.519949493334622,
+    "rice_variety": 0.4914599666992363,
+    "typhoons_in_season": 0.24861198894398165,
+    "soil_ph": 0.18117344768941362,
+    "pest_damage_index": 0.11615674234451921,
+    "fertilizer_kg_per_ha": 0.05860209145007055,
+    "mechanized": 0.038692644932548294,
+    "avg_temp_c": 0.03365727648982723,
+    "farmer_experience_yrs": 0.012860947103653826,
+    "season": 0.012448119957448444,
+    "province": 0.0019359922899004826,
+    "farm_area_ha": 0.0002543792022393891,
+    "rainfall_mm": -2.6819521836400167e-05
+  },
+  "library_versions": {
+    "python": "3.14.7",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  }
+}

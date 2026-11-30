@@ -23,10 +23,7 @@
     "season": {
       "missing_in_training": false,
       "type": "categorical",
-      "allowed_values": [
-        "Dry",
-        "Wet"
-      ]
+      "allowed_values": ["Dry", "Wet"]
     },
     "farm_area_ha": {
       "missing_in_training": false,
@@ -37,19 +34,12 @@
     "rice_variety": {
       "missing_in_training": false,
       "type": "categorical",
-      "allowed_values": [
-        "Hybrid",
-        "Inbred",
-        "Traditional"
-      ]
+      "allowed_values": ["Hybrid", "Inbred", "Traditional"]
     },
     "irrigation": {
       "missing_in_training": false,
       "type": "categorical",
-      "allowed_values": [
-        "Irrigated",
-        "Rainfed"
-      ]
+      "allowed_values": ["Irrigated", "Rainfed"]
     },
     "rainfall_mm": {
       "missing_in_training": false,
@@ -96,10 +86,7 @@
     "mechanized": {
       "missing_in_training": false,
       "type": "binary",
-      "allowed_values": [
-        0,
-        1
-      ]
+      "allowed_values": [0, 1]
     }
   },
   "cross_validation_metrics": {
@@ -130,7 +117,7 @@
     "season": 0.012448119957448444,
     "province": 0.0019359922899004826,
     "farm_area_ha": 0.0002543792022393891,
-    "rainfall_mm": -2.6819521836400167e-05
+    "rainfall_mm": -2.6819521836400167e-5
   },
   "library_versions": {
     "python": "3.14.7",
@@ -138,5 +125,39 @@
     "pandas": "3.0.6",
     "numpy": "2.5.3",
     "joblib": "1.6.0"
+  },
+  "explanation_baseline": {
+    "encoded_feature_names": [
+      "curved__soil_ph",
+      "curved__avg_temp_c",
+      "curved__soil_ph^2",
+      "curved__soil_ph avg_temp_c",
+      "curved__avg_temp_c^2",
+      "numeric__farm_area_ha",
+      "numeric__rainfall_mm",
+      "numeric__fertilizer_kg_per_ha",
+      "numeric__pest_damage_index",
+      "numeric__typhoons_in_season",
+      "numeric__farmer_experience_yrs",
+      "numeric__mechanized",
+      "categorical__province_Antique",
+      "categorical__province_Capiz",
+      "categorical__province_Guimaras",
+      "categorical__province_Iloilo",
+      "categorical__province_Negros Occidental",
+      "categorical__season_Wet",
+      "categorical__rice_variety_Inbred",
+      "categorical__rice_variety_Traditional",
+      "categorical__irrigation_Rainfed"
+    ],
+    "encoded_feature_means": [
+      2.7770338112409477e-14, 2.13690176664727e-14, 5.212063419746116e-15,
+      -1.0704267333627726e-14, -9.7069574600539e-15, 2.2662427490161006e-16,
+      -5.426215032855453e-17, -2.4272250875867483e-16, 6.442979830212359e-17,
+      -7.216449660063518e-17, -9.540979117872439e-17, 7.216449660063518e-18,
+      0.13625, 0.159375, 0.0475, 0.299375, 0.244375, 0.48375, 0.559375,
+      0.141875, 0.39625
+    ],
+    "average_prediction": 3.7041312499999997
   }
 }

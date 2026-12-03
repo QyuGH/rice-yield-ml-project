@@ -19,6 +19,7 @@ const SNAKE_TO_CAMEL = {
 
 export const usePrediction = () => {
   const [prediction, setPrediction] = useState(null);
+  const [submittedValues, setSubmittedValues] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
@@ -27,6 +28,7 @@ export const usePrediction = () => {
     setIsLoading(true);
     setError("");
     setFieldErrors({});
+    setSubmittedValues(formValues);
     try {
       const result = await submitPrediction(formValues);
       setPrediction(result);
@@ -47,9 +49,18 @@ export const usePrediction = () => {
 
   const reset = () => {
     setPrediction(null);
+    setSubmittedValues(null);
     setError("");
     setFieldErrors({});
   };
 
-  return { prediction, isLoading, error, fieldErrors, predict, reset };
+  return {
+    prediction,
+    submittedValues,
+    isLoading,
+    error,
+    fieldErrors,
+    predict,
+    reset,
+  };
 };

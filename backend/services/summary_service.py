@@ -32,7 +32,7 @@ def generate_summary(
         return fallback
 
     factors_text: str = ", ".join(
-        f"{item.field} ({'helped' if item.effect >= 0 else 'lowered'})"
+        f"{item.field} ({'helped the yield' if item.effect >= 0 else 'lowered the yield'})"
         for item in explanation
     )
     prompt: str = (

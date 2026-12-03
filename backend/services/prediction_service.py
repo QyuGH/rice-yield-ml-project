@@ -35,10 +35,10 @@ def predict_yield(payload: PredictionRequest) -> PredictionResponse:
     )
     unit: str = str(metadata["model"]["target_unit"])
 
-    estimate: float = round(raw_estimate, 2)
+    estimate: float = max(round(raw_estimate, 2), 0.0)
     typical_range: TypicalRange = TypicalRange(
-        lower=round(raw_estimate + lower_band, 2),
-        upper=round(raw_estimate + upper_band, 2),
+        lower=max(round(raw_estimate + lower_band, 2), 0.0),
+        upper=max(round(raw_estimate + upper_band, 2), 0.0),
     )
     summary: str = generate_summary(
         estimate=estimate,
